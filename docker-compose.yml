@@ -1,0 +1,13 @@
+version: '3'
+services:
+  app:
+    build: .
+    image: python-playwright-setup
+    volumes:
+      - .:/usr/src/app   # Mount host directory
+    working_dir: /usr/src/app
+    ports:
+      - "8000:8000"     # Port for web server
+      - "44425:44425"     # Port for playwright browser
+    tty: true           # Keeps container running for interactive shell
+    stdin_open: true    # Allows interactive input
